@@ -20,7 +20,7 @@ function pickInitial(): NetId | undefined {
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const nets = [NETS.mainnet, NETS.testnet, ...(import.meta.env.DEV ? [NETS.local] : [])];
-  const [netId, setNetId] = useState<NetId | undefined>(pickInitial());
+  const [netId, setNetId] = useState<NetId | undefined>(pickInitial() ?? "testnet");
   const [height, setHeight] = useState(0);
   const [stats, setStats] = useState<Stats>();
   const [bounties, setBounties] = useState<Bounty[]>();
@@ -30,14 +30,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
   const net = NETS[netId ?? "testnet"];
 
-  // Default network: mainnet once the hub is live there, else testnet.
-  useEffect(() => {
-    if (netId) return;
-    const ac = new AbortController();
-    qevalJSON<Stats>(NETS.mainnet, HUB + ".Stats()", ac.signal).then(() => setNetId("mainnet")).catch(() => { if (!ac.signal.aborted) setNetId("testnet"); });
-    return () => ac.abort();
-  }, [netId]);
-
+  // Default network: Test (onyx-1). Mainnet is opt-in with the switch or ?net=mainnet.
   useEffect(() => {
     if (!netId) return;
     const ac = new AbortController();

@@ -58,7 +58,25 @@ This run also proves that a check stored as a function value in one transaction 
 
 ## Testnet (onyx-1)
 
-Not uploaded yet.
+**Status (13 Dec 2026, about 17:50 Accra time):** all four packages are uploaded to onyx-1 and the transactions succeeded. The testnet package checker (GPAS, https://gpas.onyx.testnets.gno.land/) has not approved them yet, so they show status "inert" (reason from the chain: "waiting for a package approver to enable it"). The checker's own page reports itself as degraded, with its last pass on 12 Dec 2026 05:11 UTC. Until a package is "live" it cannot be called, so there is no live testnet run to show yet. The run is added only after it really happens.
+
+| Step | Height | Tx hash | Gas used |
+|---|---|---|---|
+| Upload gno.land/p/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/rule | 1835559 | syGML2OfQJ/DA7xt6CyjEEj4zoNtczzvltl2L4lt2lU= | 9,460,577 |
+| Upload gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 (hub) | 1835564 | EOj27U4d8sGolWhJxdiJQGDSojG/qIucYW+Dw39NInE= | 36,106,447 |
+| Upload gno.land/p/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | 1835567 | Abpw2+9wfVjlnlON9cRQcgkap38QOS9yTEVKpHCVlV8= | 7,081,384 |
+| Upload gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | 1835571 | pUNqqhgGbq1xMI3sHAgnXR7bJkbxXbyCI8zpk0TrreY= | 6,142,330 |
+| Send 20 GNOT from deployer to the hunter key (gas for the live run) | 1835829 | drMUEUgOngk4RixnTlrx/cbMG3lb0Aoq9K4OidCen+I= | - |
+
+Status is read with: gnokey query vm/qpkgmeta_json -data <package path> -remote https://rpc.onyx.testnets.gno.land:443
+
+Realm pages (they open only once the package is live): https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 and https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos
+
+Total spent on the four uploads: about 0.14 GNOT in fees. Storage deposits are not charged while a package is inert.
+
+### Live testnet run
+
+Not done yet: waiting for GPAS approval.
 
 ## Mainnet (gnoland-1)
 

@@ -1,12 +1,13 @@
 # BreakIt: bug bounties the chain pays out by itself
 
-**Status (13 Dec 2026):** the code is written and fully tested on a local Gno.land chain. Testnet (onyx-1) and mainnet uploads are next. The links table below is updated only when each one is really live.
+**Status (13 Dec 2026):** the code is written and fully tested on a local Gno.land chain. All four packages are now uploaded to the Gno.land testnet (onyx-1), but the testnet package checker (GPAS) has not approved them yet, so they are not callable there yet and there is no live testnet run yet. Mainnet upload is not done. The links table below is updated only when each one is really live.
 
 | What | Where | Status |
 |---|---|---|
-| Hub realm | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 | Not on testnet or mainnet yet |
-| Demo bounties | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | Not on testnet or mainnet yet |
-| BreakIt Studio (web app) | Netlify | Not deployed yet |
+| Hub realm | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 | Uploaded to onyx-1 on 13 Dec 2026 (block 1835564), waiting for GPAS approval (status "inert"). Not on mainnet |
+| Demo bounties | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | Uploaded to onyx-1 (block 1835571), waiting for GPAS approval. Not on mainnet |
+| Upload transaction hashes | docs/proof.md | Listed there with block heights |
+| BreakIt Studio (web app) | https://breakit-gno.netlify.app | Deployed. It opens on Test (onyx-1) by default and reads the chain directly. Until GPAS approves the hub it shows "can't read the hub on testnet" |
 | Demo video | | Not recorded yet |
 
 ## The problem
