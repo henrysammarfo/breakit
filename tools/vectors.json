@@ -1,0 +1,38 @@
+[
+ {
+  "chainId": "onyx-1",
+  "hubPath": "gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1",
+  "bountyId": 1,
+  "hunter": "g1de3cth04fgpqq0294jz8q3mn6gz34rm4r5l0e3",
+  "input": "18446744073709551616",
+  "salt": "0000000000000000000000000000000000000000000000000000000000000000",
+  "seal": "be7f58c966c016d27df1dd9897d0f835ba1d9c3c1810f07f7190a2ebf04ec862"
+ },
+ {
+  "chainId": "gnoland-1",
+  "hubPath": "gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1",
+  "bountyId": 2,
+  "hunter": "g1de3cth04fgpqq0294jz8q3mn6gz34rm4r5l0e3",
+  "input": "-9223372036854775808,-1",
+  "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "seal": "6eee06718e4f92d544f996fd85da5540d2033b19c865db3b9d93417d7312ee34"
+ },
+ {
+  "chainId": "dev",
+  "hubPath": "gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1",
+  "bountyId": 3,
+  "hunter": "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
+  "input": "a|b|c",
+  "salt": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "seal": "d0486f2bf2c02c87b4aeb55f2c9772a65b780de03be9c97e95f1885f64fa24ae"
+ },
+ {
+  "chainId": "dev",
+  "hubPath": "gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1",
+  "bountyId": 4,
+  "hunter": "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
+  "input": "héllo\nworld `x`",
+  "salt": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+  "seal": "5b51694b26ae828b693f76b85fa1d9fe171075f29c43d3691d6385046a978005"
+ }
+]

@@ -1,0 +1,12 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "./styles/tokens.css";
+import "./styles/effects.css";
+import "./styles/app.css";
+import App from "./App";
+const t = new URLSearchParams(location.search).get("theme");
+if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+else if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "light";
+createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
