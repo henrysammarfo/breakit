@@ -8,4 +8,4 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; connect-src 'self' https://rpc.gno.land https://rpc.onyx.testnets.gno.land http://127.0.0.1:26657; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'"
+    Content-Security-Policy = "default-src 'self'; connect-src 'self' https://rpc.gno.land https://rpc.onyx.testnets.gno.land http://127.0.0.1:26657; img-src 'self' data: https://images.higgs.ai; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'"

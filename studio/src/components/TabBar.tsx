@@ -8,6 +8,7 @@ export const TABS: { id: Tab; label: string; Icon: typeof IconBounties }[] = [
   { id: "post", label: "Post", Icon: IconPost },
   { id: "hall", label: "Hall", Icon: IconHall },
 ];
+// Bottom tab bar for phones (five tabs). Desktop uses the nav pill in the hero.
 export function TabBar({ tab, setTab, layoutId }: { tab: Tab; setTab: (t: Tab) => void; layoutId: string }) {
   return (
     <div role="tablist" aria-label="Sections" className="tabs">

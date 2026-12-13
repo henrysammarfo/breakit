@@ -32,8 +32,8 @@ export default function Post() {
   ].join("\n"), [pkg, title, rule, maxInput, crash, checkPath]);
   const add = (path: string, dir: string) => "gnokey maketx addpkg -pkgpath " + path + " -pkgdir ./" + dir + " \\\n  -gas-fee 10000000ugnot -gas-wanted 50000000 -max-deposit 5000000ugnot \\\n  -broadcast -chainid " + net.chainId + " -remote " + net.rpc + " YOUR_KEY";
   return (
-    <section className="stack narrow">
-      <header className="page-head"><p className="eyebrow">For package authors</p><h2>Post a bounty</h2><p className="lead-sm">Write a tiny check that says when your rule is broken, register it from a small realm, then fund it. The hub only accepts registrations from deployed realms, so everyone can read exactly what runs.</p></header>
+    <section className="dp pg stack narrow">
+      <div className="page-intro"><p className="eyebrow">For package authors</p><p className="lead-sm">Write a tiny check that says when your rule is broken, register it from a small realm, then fund it. The hub only accepts registrations from deployed realms, so everyone can read exactly what runs.</p></div>
       <div className="surface panel stack-sm">
         <Field id="addr" label="Your deploy address" help="Packages go under your own address namespace." error={addr && !okAddr ? "That isn't a g1 address." : undefined}>
           <input id="addr" className="input mono" value={addr} onChange={(e) => setAddr(e.target.value.trim())} placeholder="g1…" spellCheck={false} />

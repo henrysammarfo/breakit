@@ -5,8 +5,8 @@ import { ErrorLine, Skeleton } from "../components/ui";
 export function LoadState() {
   const { loadError, net } = useApp();
   if (!loadError) return (
-    <div className="stack-sm" aria-busy="true">
-      <Skeleton h={220} r={28} /><Skeleton h={64} r={20} /><Skeleton h={64} r={20} />
+    <div className="stack-sm lstate" aria-busy="true">
+      <Skeleton h={220} r={20} /><Skeleton h={64} r={16} /><Skeleton h={64} r={16} />
     </div>
   );
   const parked = /not found|invalid package|unknown package|InvalidPackage/i.test(loadError);

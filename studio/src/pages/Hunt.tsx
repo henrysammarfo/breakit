@@ -28,7 +28,7 @@ export default function Hunt({ initialId, onDone }: { initialId?: number; onDone
   const addrErr = hunter && !isAddress(hunter) ? "That isn't a g1 address." : undefined;
   useEffect(() => { setTicket(undefined); setSaved(false); setSealState("idle"); setCommitState("idle"); }, [id, input, hunter, net.id]);
 
-  if (!bounties) return <LoadState />;
+  if (!bounties) return <section className="dp pg"><LoadState /></section>;
   const makeSeal = async () => {
     if (!b) return;
     setSealState("loading"); setErr(undefined);
@@ -44,8 +44,8 @@ export default function Hunt({ initialId, onDone }: { initialId?: number; onDone
     catch (e) { setCommitState("error"); setErr(e instanceof Error ? e.message : String(e)); }
   };
   return (
-    <section className="stack narrow">
-      <header className="page-head"><p className="eyebrow">Step 1 of 2</p><h2>Seal your input</h2><p className="lead-sm">Your input and salt are hashed here in your browser. Nothing leaves this page until you send the seal. Keep the ticket file: it's the only copy of your secret.</p></header>
+    <section className="dp pg stack narrow">
+      <div className="page-intro"><p className="eyebrow">Step 1 of 2</p><p className="lead-sm">Your input and salt are hashed here in your browser. Nothing leaves this page until you send the seal. Keep the ticket file: it's the only copy of your secret.</p></div>
       {open.length === 0 ? <p className="empty surface panel">No open bounties on {net.label} right now.</p> : (
         <div className="surface panel stack-sm">
           <Field id="bounty" label="Bounty">

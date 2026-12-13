@@ -82,6 +82,8 @@ A web app for hunters and authors, built with Vite, React and TypeScript. It rea
 - **Post:** generates the check package, the registrar realm and the commands to upload and fund a new bounty.
 - **Hall:** every rule that broke, with the input, finder and block.
 
+Look and feel: the layout, motion and colours follow the free "Nightward" template from MotionSites (https://motionsites.ai/design/velvet-shield-landing), renamed and rewritten for BreakIt. The shield-and-cloth hero video and the three step icons are that template's own media, loaded from its public links; they are not ours. All numbers on every page are read live from the chain.
+
 Adena is a desktop browser extension. On a phone, Studio reads everything and gives you the gnokey command to sign elsewhere.
 
 ## Try it locally in 2 minutes
@@ -107,7 +109,7 @@ Then run `tools/e2e.sh` to set up the demos and do a real hunt.
 - **Gno:** 24 behaviour tests and 16 load tests, all passing: seal vectors shared with Python and TypeScript, escaping, every function's rules and error messages, the full break, settle and earliest-seal flow, withdraw notice, crash-counts, the base64 control, a 500-step random money check (realm balance always covers what bounties owe), and two attack filetests (a check declared in a realm that crashes aborts the whole reveal; the demo registrar can only run once).
 - **Load:** with 1,000 seals on one bounty, the gas for the home page, the bounty page and the JSON read stays the same as with 10 seals. Reveal grows only slightly. Numbers in docs/proof.md.
 - **Live run on a local chain:** Setup, Fund, Commit, Reveal, Settle for the parser bounty and the crash bounty, with heights and hashes in docs/proof.md.
-- **Studio:** 5 passing vitest tests (seal matches the Gno and Python vectors, ticket tampering is caught, node replies decode). npm audit: 0 vulnerabilities.
+- **Studio:** 11 passing vitest tests (seal matches the Gno and Python vectors, ticket tampering is caught, node replies decode, the layout unit, the entrance curves and the looping video logic). npm audit: 0 vulnerabilities.
 
 Run them: cd gno && gno test ./... and cd studio && npm test.
 

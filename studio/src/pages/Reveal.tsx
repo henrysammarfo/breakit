@@ -49,8 +49,8 @@ export default function Reveal() {
   };
   const blocksLeft = b?.status === "settling" ? Math.max(0, b.settleAt - height) : 0;
   return (
-    <section className="stack narrow">
-      <header className="page-head"><p className="eyebrow">Step 2 of 2</p><h2>Reveal and settle</h2><p className="lead-sm">Load your ticket. Once your seal is in an earlier block, reveal it and the chain runs the check. If the rule broke, a 30-block window lets any earlier seal take priority, then anyone can settle.</p></header>
+    <section className="dp pg stack narrow">
+      <div className="page-intro"><p className="eyebrow">Step 2 of 2</p><p className="lead-sm">Load your ticket. Once your seal is in an earlier block, reveal it and the chain runs the check. If the rule broke, a 30-block window lets any earlier seal take priority, then anyone can settle.</p></div>
       <div className="surface panel stack-sm">
         <label className="drop">
           <IconUpload width={22} height={22} />

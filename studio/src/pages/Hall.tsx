@@ -7,11 +7,11 @@ import { IconExternal } from "../components/Icons";
 
 export default function Hall() {
   const { bounties, net } = useApp();
-  if (!bounties) return <LoadState />;
+  if (!bounties) return <section className="dp pg"><LoadState /></section>;
   const broken = bounties.filter((b) => b.status === "broken");
   return (
-    <section className="stack">
-      <header className="page-head"><p className="eyebrow">Hall of fame</p><h2>Rules that broke</h2><p className="lead-sm">Every one of these is a public proof: the input, the finder and the block, kept on chain for good.</p></header>
+    <section className="dp pg stack">
+      <div className="page-intro"><p className="eyebrow">Hall of fame</p><p className="lead-sm">Every one of these is a public proof: the input, the finder and the block, kept on chain for good.</p></div>
       {broken.length === 0 ? <p className="empty surface panel">No rule has broken on {net.label} yet. Be the first.</p> : (
         <div className="hall-grid">
           {broken.map((b) => (

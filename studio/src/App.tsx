@@ -1,62 +1,61 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { AppProvider, useApp } from "./state";
+import { AppProvider } from "./state";
 import { TabBar, type Tab } from "./components/TabBar";
-import { IconWallet, Mark } from "./components/Icons";
-import { num, short } from "./lib/format";
+import Hero, { type HeroMeta } from "./components/Hero";
+import { jumpTop, reducedMotion, setUnit, startLenis } from "./lib/motion";
 import Bounties from "./pages/Bounties";
 import Hunt from "./pages/Hunt";
 import Reveal from "./pages/Reveal";
 import Post from "./pages/Post";
 import Hall from "./pages/Hall";
 
+const TAB_IDS: Tab[] = ["bounties", "hunt", "reveal", "post", "hall"];
 function readTab(): Tab {
   const h = location.hash.replace("#", "");
-  return (["bounties", "hunt", "reveal", "post", "hall"].includes(h) ? h : "bounties") as Tab;
+  return (TAB_IDS as string[]).includes(h) ? (h as Tab) : "bounties";
 }
 
+const META: Record<Tab, HeroMeta> = {
+  bounties: { l1: "Break the rule.", l2: "Get paid.", p: "Authors lock GNOT behind a public rule. Find an input that breaks it and the chain pays you. No judge, no admin key.", cta: { text: "Hunt a bounty", to: "hunt" } },
+  hunt: { l1: "Find the break.", l2: "Seal it first.", p: "Your input and salt are hashed here in your browser. Nothing leaves this page until you send the seal." },
+  reveal: { l1: "Prove it.", l2: "Get paid.", p: "Load your ticket. Once your seal is in an earlier block, reveal it and the chain runs the check." },
+  post: { l1: "Post a bounty.", l2: "Fund the rule.", p: "Write a tiny check that says when your rule is broken, register it from a small realm, then fund it." },
+  hall: { l1: "Rules that", l2: "broke.", p: "Every one of these is a public proof: the input, the finder and the block, kept on chain for good." },
+};
+
 function Shell() {
-  const { net, setNet, nets, height, wallet, connectWallet, adena } = useApp();
   const [tab, setTabState] = useState<Tab>(readTab());
   const [huntId, setHuntId] = useState<number>();
+  useEffect(() => {
+    setUnit();
+    const onResize = () => setUnit();
+    addEventListener("resize", onResize);
+    startLenis();
+    if (!reducedMotion()) document.documentElement.classList.add("anim");
+    return () => removeEventListener("resize", onResize);
+  }, []);
   useEffect(() => { const f = () => setTabState(readTab()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
-  const setTab = (t: Tab) => { history.replaceState(null, "", "#" + t); setTabState(t); scrollTo({ top: 0 }); };
+  const setTab = (t: Tab) => { history.replaceState(null, "", "#" + t); setTabState(t); jumpTop(); };
   const goHunt = (id: number) => { setHuntId(id); setTab("hunt"); };
   return (
-    <div className="app">
-      <header className="topbar">
-        <a className="brand" href="#bounties" onClick={(e) => { e.preventDefault(); setTab("bounties"); }}><Mark /><span>BreakIt</span></a>
-        <nav className="desk-tabs"><TabBar tab={tab} setTab={setTab} layoutId="desk-pill" /></nav>
-        <div className="top-right">
-          <label className="netpick">
-            <span className="live-dot" aria-hidden="true" />
-            <select aria-label="Network" value={net.id} onChange={(e) => setNet(e.target.value as typeof net.id)}>
-              {nets.map((n) => <option key={n.id} value={n.id}>{n.label} · {n.chainId}</option>)}
-            </select>
-            <span className="num height" aria-live="polite">#{height ? num(height) : "…"}</span>
-          </label>
-          {adena ? (
-            <button type="button" className="btn btn-sm btn-secondary wallet" onClick={() => connectWallet().catch(() => {})}>
-              <IconWallet width={16} height={16} />{wallet ? short(wallet, 5) : "Connect"}
-            </button>
-          ) : null}
-        </div>
-      </header>
-      <main className="page">
+    <div className="nw" data-page={tab}>
+      <Hero tab={tab} setTab={setTab} meta={META[tab]} />
+      <main>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
-            {tab === "bounties" && <Bounties onHunt={goHunt} />}
+          <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
+            {tab === "bounties" && <Bounties onHunt={goHunt} go={setTab} />}
             {tab === "hunt" && <Hunt initialId={huntId} onDone={() => setTab("reveal")} />}
             {tab === "reveal" && <Reveal />}
             {tab === "post" && <Post />}
             {tab === "hall" && <Hall />}
           </motion.div>
         </AnimatePresence>
-        <footer className="foot">
-          <p>BreakIt guarantees where the money can go: to a proven break, or back to the funder after notice. It does not promise that an author's check is honest, so read the check before you hunt. Hunting costs gas. This code has not had an outside audit. Only fund what you can afford to lose.</p>
-        </footer>
       </main>
-      <nav className="mob-tabs"><TabBar tab={tab} setTab={setTab} layoutId="mob-pill" /></nav>
+      <footer className="dp foot">
+        <p>BreakIt guarantees where the money can go: to a proven break, or back to the funder after notice. It does not promise that an author's check is honest, so read the check before you hunt. Hunting costs gas. This code has not had an outside audit. Only fund what you can afford to lose.</p>
+      </footer>
+      <nav className="mob-tabs" aria-label="Sections"><TabBar tab={tab} setTab={setTab} layoutId="mob-pill" /></nav>
     </div>
   );
 }
