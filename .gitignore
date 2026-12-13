@@ -5,3 +5,5 @@ dist/
 secrets/
 *.log
 .netlify/
+studio/tsconfig.tsbuildinfo
+*.tsbuildinfo

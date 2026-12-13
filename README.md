@@ -92,6 +92,16 @@ Adena is a desktop browser extension. On a phone, Studio reads everything and gi
     REMOTE=127.0.0.1:26657 CHAINID=dev KEYPASS_FILE=./your-pass-file ./tools/e2e.sh
     cd studio && npm install && npm run dev   # open http://localhost:5173/?net=local
 
+## Uploading it yourself
+
+`tools/deploy.sh` uploads the four packages in order (rule, hub, demo checks, demo bounties). It simulates each one first, then sends it with 20% extra gas, and uploads only the package sources (tests stay in this repo). It was checked end to end on a fresh local chain: hub storage 39,751 bytes (about 3.98 GNOT deposit), demo checks 11,050 bytes, demo bounties 4,190 bytes.
+
+```
+REMOTE=https://rpc.onyx.testnets.gno.land:443 CHAINID=onyx-1 KEYPASS_FILE=path/to/password ./tools/deploy.sh
+```
+
+Then run `tools/e2e.sh` to set up the demos and do a real hunt.
+
 ## Tests
 
 - **Gno:** 24 behaviour tests and 16 load tests, all passing: seal vectors shared with Python and TypeScript, escaping, every function's rules and error messages, the full break, settle and earliest-seal flow, withdraw notice, crash-counts, the base64 control, a 500-step random money check (realm balance always covers what bounties owe), and two attack filetests (a check declared in a realm that crashes aborts the whole reveal; the demo registrar can only run once).
