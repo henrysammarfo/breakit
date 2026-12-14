@@ -104,10 +104,14 @@ textarea.input { resize: vertical; }
 .rule-card.cracked > .rule-half { grid-area: 1 / 1; will-change: transform; }
 .rule-card.cracked > .rule-half .rule-face { height: 100%; }
 .crack-glow { grid-area: 1 / 1; z-index: -1; display: grid; place-items: center; border-radius: 16px; overflow: hidden; background: radial-gradient(60% 80% at 50% 50%, rgba(248, 236, 158, .22), transparent 70%); }
-.crack-glow code { writing-mode: vertical-rl; font-size: 13px; line-height: 1; font-weight: 600; color: var(--butter); text-shadow: 0 0 14px rgba(248, 236, 158, .7); max-height: 92%; overflow: hidden; letter-spacing: .04em; }
+.rule-card.cracked .rule-face { padding-right: calc(14% + 22px); }
+.rule-card.cracked.big .rule-face { padding-right: calc(14% + clamp(20px, 3vw, 32px)); }
+.crack-glow { background: radial-gradient(14% 80% at 89% 50%, rgba(248, 236, 158, .22), transparent 70%); }
+.crack-input { grid-row: 2; display: grid; gap: 4px; margin: 12px 4px 0; }
+.crack-input code { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--butter); text-shadow: 0 0 14px rgba(248, 236, 158, .5); overflow-wrap: anywhere; }
 .crack-line { grid-area: 1 / 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .crack-line path { fill: none; stroke: var(--butter); stroke-width: 1.5px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(248, 236, 158, .8)); }
-.crack-caption { grid-row: 2; margin: 12px 4px 0; font-size: 12px; line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; }
+.crack-caption { grid-row: 3; margin: 8px 4px 0; font-size: 12px; line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; }
 
 /* home list */
 .lhead { display: grid; gap: 14px; margin-bottom: 36px; }

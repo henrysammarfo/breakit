@@ -20,7 +20,7 @@ What each part proves, where it is, and the evidence. Local-chain results are fr
 | Pages and JSON are injection-safe | rule/escape.gno, render.gno, json.gno | TestEscapeMarkdown, TestFenceCannotBeClosed, TestJSONString, TestRenderAndJSONEscaping |
 | Demo bugs are real | p/demos/demos.gno | TestParseRoundTrip, TestAddReportsOverflow, TestHexCrashesOnOddLength |
 
-Totals: 24 behaviour tests and 16 load tests in Gno, all passing (gno test ./...), and 5 Studio tests passing (npm test).
+Totals: 24 behaviour tests and 16 load tests in Gno, all passing (gno test ./...), and 11 Studio tests passing (npm test).
 
 ## Load (gas per operation, gno test)
 
