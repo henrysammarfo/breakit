@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "../state";
 import { RuleCard, StatusPill } from "../components/RuleCard";
 import { IconArrow, IconExternal } from "../components/Icons";
@@ -6,11 +7,32 @@ import type { Tab } from "../components/TabBar";
 import { LoadState } from "./common";
 import { gnot } from "../lib/format";
 import { gnowebPath, HUB } from "../lib/net";
+import { reducedMotion } from "../lib/motion";
+import { bountyUrl, featuredBounty, readBountyFromUrl } from "../lib/select";
 
 export default function Bounties({ onHunt, go }: { onHunt: (id: number) => void; go: (t: Tab) => void }) {
   const { bounties, net } = useApp();
-  const open = (bounties ?? []).filter((b) => b.status !== "broken");
-  const featured = [...open].sort((a, b) => a.id - b.id).find((b) => b.pot > 0) ?? open[0] ?? bounties?.[0];
+  const [selected, setSelected] = useState<number | undefined>(() => readBountyFromUrl(location.search, location.hash));
+  const card = useRef<HTMLDivElement>(null);
+  const scrollNext = useRef(false);
+  useEffect(() => {
+    const f = () => setSelected(readBountyFromUrl(location.search, location.hash));
+    addEventListener("popstate", f);
+    addEventListener("hashchange", f);
+    return () => { removeEventListener("popstate", f); removeEventListener("hashchange", f); };
+  }, []);
+  const featured = featuredBounty(bounties ?? [], selected);
+  // After a pick, bring the detail card into view (on phones the list sits below it).
+  useEffect(() => {
+    if (!scrollNext.current) return;
+    scrollNext.current = false;
+    card.current?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+  }, [featured?.id]);
+  const pick = (id: number) => {
+    scrollNext.current = true;
+    setSelected(id);
+    history.replaceState(null, "", bountyUrl(location.href, id));
+  };
   return (
     <>
       <LivePanel go={go} />
@@ -20,8 +42,8 @@ export default function Bounties({ onHunt, go }: { onHunt: (id: number) => void;
         {!bounties ? <LoadState /> : (
           <>
             {featured ? (
-              <div className="featured">
-                <RuleCard b={featured} big />
+              <div className="featured" ref={card}>
+                <RuleCard key={featured.id} b={featured} big />
                 <div className="featured-side">
                   <p className="eyebrow">How to break it</p>
                   <ol className="steps">
@@ -37,7 +59,7 @@ export default function Bounties({ onHunt, go }: { onHunt: (id: number) => void;
             <div className="list">
               <div className="list-head"><p className="eyebrow">All bounties · live from {net.chainId}</p><a className="link" href={gnowebPath(net, HUB)} target="_blank" rel="noreferrer">gnoweb <IconExternal width={14} height={14} /></a></div>
               {bounties.length === 0 ? <p className="empty">No bounties yet. Post the first one from the Post tab.</p> : bounties.map((b) => (
-                <button key={b.id} type="button" className="row" onClick={() => b.status === "open" ? onHunt(b.id) : window.open(gnowebPath(net, HUB, ":bounty/" + b.id), "_blank", "noopener")}>
+                <button key={b.id} type="button" className="row" aria-pressed={featured?.id === b.id} onClick={() => pick(b.id)}>
                   <span className="row-id num">#{b.id}</span>
                   <span className="row-main"><span className="row-title">{b.title}</span><span className="row-sub">{b.rule}</span></span>
                   <span className="row-right"><span className="num row-pot">{gnot(b.status === "broken" ? b.paid ?? 0 : b.pot)} GNOT</span><StatusPill status={b.status} /></span>
