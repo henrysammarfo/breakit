@@ -1,6 +1,6 @@
 # BreakIt: bug bounties the chain pays out by itself
 
-**Status (14 Dec 2026):** the code is written and fully tested on a local Gno.land chain. All four packages are live on the Gno.land testnet (onyx-1), and a full hunt ran there: bounty 1 was funded with 3 GNOT, a hunter broke it with the input 18446744073709551616, and the chain paid the 3 GNOT to the hunter. Mainnet upload is not done. The links table below is updated only when each one is really live.
+**Status (14 Dec 2026):** the code is written and fully tested on a local Gno.land chain. All four packages are live on the Gno.land testnet (onyx-1), and a full hunt ran there: bounty 1 was funded with 3 GNOT, a hunter broke it with the input 18446744073709551616, and the chain paid the 3 GNOT to the hunter. A demo video with voiceover is recorded: https://youtu.be/1_b7zjR7_co . Mainnet upload is not done. The links table below is updated only when each one is really live.
 
 | What | Where | Status |
 |---|---|---|
@@ -8,7 +8,7 @@
 | Demo bounties | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | Live on onyx-1 (uploaded 13 Dec 2026, block 1835571): https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos . Not on mainnet |
 | Upload and testnet run transaction hashes | docs/proof.md | Upload hashes, plus the live testnet hunt and payout (settle tx V7KOGMaIBisE9GtnR1IzCAh7zlhYKwpV0TZW36wUUL0=, block 1842132) |
 | BreakIt Studio (web app) | https://breakit-gno.netlify.app | Deployed. It opens on Test (onyx-1) by default and reads the chain directly. It shows the live testnet data: 4 bounties, bounty 1 "paid 3 GNOT", and the hall of fame entry for bounty 1 (checked 14 Dec 2026) |
-| Demo video | | Not recorded yet |
+| Demo video | https://youtu.be/1_b7zjR7_co | Recorded, with voiceover |
 
 ## The problem
 
@@ -121,7 +121,7 @@ Run them: cd gno && gno test ./... and cd studio && npm test.
 | Technical quality (40%) | gno/r/breakit/v1 (seal then reveal, earliest-seal-wins window, per-funder notice exit, crash catching, no admin), SECURITY.md, the test files, docs/proof.md |
 | User appeal (20%) | BreakIt Studio, the bounty pages on gnoweb, the hall of fame |
 | Creativity (20%) | The chain is the judge. It builds the "trustless continuous fuzzing" idea from the Gno hackerspace list into a working product |
-| Docs and demo (20%) | This README, SECURITY.md, POST-A-BOUNTY.md, docs/proof.md, the demo video |
+| Docs and demo (20%) | This README, SECURITY.md, POST-A-BOUNTY.md, docs/proof.md, the demo video (https://youtu.be/1_b7zjR7_co) |
 
 ## Not built yet (roadmap)
 

@@ -34,6 +34,9 @@ func Setup(cur realm) {
 		"gno.land/p/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos.CheckB64RoundTrip", 256, n, false))
 }
 
+// Render serves the gnoweb page for this registrar realm. It links to the
+// BreakIt hub and the demo checks package, and lists the demo bounty ids
+// once Setup has registered them.
 func Render(path string) string {
 	out := "# BreakIt demo bounties\n\nThis realm registered the demo bounties on [the BreakIt hub](/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1). Open the Source tab to read exactly which check each one runs: they all live in [the demos package](/p/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos).\n\n"
 	if len(ids) == 0 {
