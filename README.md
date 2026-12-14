@@ -2,6 +2,15 @@
 
 **Status (14 Dec 2026):** the code is written and fully tested on a local Gno.land chain. All four packages are live on the Gno.land testnet (onyx-1), and a full hunt ran there: bounty 1 was funded with 3 GNOT, a hunter broke it with the input 18446744073709551616, and the chain paid the 3 GNOT to the hunter. A demo video with voiceover is recorded: https://youtu.be/1_b7zjR7_co . Mainnet upload is not done. The links table below is updated only when each one is really live.
 
+## Try it in 60 seconds
+
+No wallet needed. All four links were checked live on 14 Dec 2026.
+
+1. [Bounty 1 on gnoweb (onyx-1)](https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1:bounty/1): the page says "Broken and paid", with "Paid 3 GNOT" at block 1842132, and shows the input that broke the rule, 18446744073709551616.
+2. [Hall of fame (onyx-1)](https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1:hall): lists bounty 1, "Number parser round-trip", paid 3 GNOT.
+3. [Payout transaction](https://rpc.onyx.testnets.gno.land/tx?hash=0x57b28e18c688062b04f46b6747523308087bce58582b0a55d13656dfac1450bd): the Settle call for bounty 1 at block 1842132 (tx V7KOGMaIBisE9GtnR1IzCAh7zlhYKwpV0TZW36wUUL0=), which moved 3 GNOT from the hub to the hunter. The node returns it as raw data.
+4. [BreakIt Studio, bounty 1](https://breakit-gno.netlify.app/?bounty=1): opens the web app on bounty 1, shown as "Broken · paid", read live from onyx-1.
+
 | What | Where | Status |
 |---|---|---|
 | Hub realm | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 | Live on onyx-1 (uploaded 13 Dec 2026, block 1835564): https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 . Not on mainnet |

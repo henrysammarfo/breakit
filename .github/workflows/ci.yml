@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gno:
+    name: Gno tests (all four packages)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download gno v1.8.1
+        run: |
+          curl -sSfL -o ${{ runner.temp }}/gno https://github.com/gnolang/gno/releases/download/v1.8.1/gno_linux_amd64
+          echo "8fd0cb38dee165891aceeb225c65d97d5ffdb4424109854472f07e45e4175d92  ${{ runner.temp }}/gno" | sha256sum -c -
+          chmod +x ${{ runner.temp }}/gno
+      - name: Get the gno v1.8.1 sources (standard library for GNOROOT)
+        run: git clone -q --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git ${{ runner.temp }}/gnoroot
+      - name: gno test
+        working-directory: gno
+        run: GNOROOT=${{ runner.temp }}/gnoroot "${{ runner.temp }}/gno" test -v ./p/rule/... ./p/demos/... ./r/breakit/v1/... ./r/demos/...
+
+  studio:
+    name: Studio web tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npm test
