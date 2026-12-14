@@ -1,13 +1,13 @@
 # BreakIt: bug bounties the chain pays out by itself
 
-**Status (13 Dec 2026):** the code is written and fully tested on a local Gno.land chain. All four packages are now uploaded to the Gno.land testnet (onyx-1), but the testnet package checker (GPAS) has not approved them yet, so they are not callable there yet and there is no live testnet run yet. Mainnet upload is not done. The links table below is updated only when each one is really live.
+**Status (14 Dec 2026):** the code is written and fully tested on a local Gno.land chain. All four packages are live on the Gno.land testnet (onyx-1), and a full hunt ran there: bounty 1 was funded with 3 GNOT, a hunter broke it with the input 18446744073709551616, and the chain paid the 3 GNOT to the hunter. Mainnet upload is not done. The links table below is updated only when each one is really live.
 
 | What | Where | Status |
 |---|---|---|
-| Hub realm | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 | Uploaded to onyx-1 on 13 Dec 2026 (block 1835564), waiting for GPAS approval (status "inert"). Not on mainnet |
-| Demo bounties | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | Uploaded to onyx-1 (block 1835571), waiting for GPAS approval. Not on mainnet |
-| Upload transaction hashes | docs/proof.md | Listed there with block heights |
-| BreakIt Studio (web app) | https://breakit-gno.netlify.app | Deployed. It opens on Test (onyx-1) by default and reads the chain directly. Until GPAS approves the hub it shows "can't read the hub on testnet" |
+| Hub realm | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 | Live on onyx-1 (uploaded 13 Dec 2026, block 1835564): https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 . Not on mainnet |
+| Demo bounties | gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos | Live on onyx-1 (uploaded 13 Dec 2026, block 1835571): https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos . Not on mainnet |
+| Upload and testnet run transaction hashes | docs/proof.md | Upload hashes, plus the live testnet hunt and payout (settle tx V7KOGMaIBisE9GtnR1IzCAh7zlhYKwpV0TZW36wUUL0=, block 1842132) |
+| BreakIt Studio (web app) | https://breakit-gno.netlify.app | Deployed. It opens on Test (onyx-1) by default and reads the chain directly. It shows the live testnet data: 4 bounties, bounty 1 "paid 3 GNOT", and the hall of fame entry for bounty 1 (checked 14 Dec 2026) |
 | Demo video | | Not recorded yet |
 
 ## The problem

@@ -58,7 +58,7 @@ This run also proves that a check stored as a function value in one transaction 
 
 ## Testnet (onyx-1)
 
-**Status (13 Dec 2026, about 17:50 Accra time):** all four packages are uploaded to onyx-1 and the transactions succeeded. The testnet package checker (GPAS, https://gpas.onyx.testnets.gno.land/) has not approved them yet, so they show status "inert" (reason from the chain: "waiting for a package approver to enable it"). The checker's own page reports itself as degraded, with its last pass on 12 Dec 2026 05:11 UTC. Until a package is "live" it cannot be called, so there is no live testnet run to show yet. The run is added only after it really happens.
+**Status (14 Dec 2026, checked about 00:10 Accra time):** all four packages are live on onyx-1 (status "live", read with the query below). They were uploaded on 13 Dec 2026 and were inert until the testnet package checker enabled them; the last two became live at about 00:01 Accra time on 14 Dec 2026. The full hunt then ran on testnet and the chain paid the hunter (see "Live testnet run" below).
 
 | Step | Height | Tx hash | Gas used |
 |---|---|---|---|
@@ -70,13 +70,29 @@ This run also proves that a check stored as a function value in one transaction 
 
 Status is read with: gnokey query vm/qpkgmeta_json -data <package path> -remote https://rpc.onyx.testnets.gno.land:443
 
-Realm pages (they open only once the package is live): https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 and https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos
+Realm pages: https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1 and https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos
 
 Total spent on the four uploads: about 0.14 GNOT in fees. Storage deposits are not charged while a package is inert.
 
 ### Live testnet run
 
-Not done yet: waiting for GPAS approval.
+Done on 14 Dec 2026, between 00:01 and 00:03 Accra time. Real transactions on onyx-1, not mocks. Hashes are as gnokey printed them (base64).
+
+| Step | Height | Tx hash | Gas used |
+|---|---|---|---|
+| Setup demos (4 bounties registered) | 1842091 | w0CZx/NtYDKOyw02ej+3eECYa+SPxWT853kUP9iucV0= | 12,362,375 |
+| Fund bounty 1 with 3,000,000 ugnot (3 GNOT) | 1842092 | a71DPQ6Sx2BCvHpB9EZNA5f9Z/n0l28I1OYACb/o3II= | 6,521,650 |
+| Commit seal on bounty 1 | 1842093 | uRJwKJ20Ul7B5OyRUHK1EV1LDGD9u6sxm/zXAtd988o= | 6,183,660 |
+| Reveal 18446744073709551616: the rule broke | 1842097 | q+igVXj4jUXve+knTQC2xZqXogs272MEGD28Ij/8Q5Y= | 7,980,546 |
+| Settle: 3,000,000 ugnot paid from the hub to the hunter | 1842132 | V7KOGMaIBisE9GtnR1IzCAh7zlhYKwpV0TZW36wUUL0= | 6,412,244 |
+
+Payout: the settle transaction at block 1842132 moved 3,000,000 ugnot from the hub g1lzdadm8pvfy3zz2c5y32z5cenxj527s2xjg5dv to the hunter g1de3cth04fgpqq0294jz8q3mn6gz34rm4r5l0e3, and emitted Settled for bounty 1 with amount 3000000.
+
+Bounty 1 as the chain reports it now: status "broken", pot 0, paid 3000000, paidHeight 1842132. Its page shows "Paid 3 GNOT to g1de3cth04fgpqq0294jz8q3mn6gz34rm4r5l0e3 at block 1842132" and the breaking input 18446744073709551616: https://onyx.testnets.gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/v1:bounty/1
+
+The hub home page shows "Bounties: 4 · Broken and paid: 1 · Total paid: 3 GNOT".
+
+Only the parser bounty (bounty 1) has been run on testnet. The crash-counts bounty (bounty 3) and the base64 control were run on the local chain only (see above).
 
 ## Mainnet (gnoland-1)
 
